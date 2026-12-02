@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { actions } from './store/tablesSlice';
 import { useAppDispatch, useAppSelector } from './store';
@@ -12,6 +12,10 @@ import { Board } from './components/Board';
 import { RecordForm } from './components/RecordForm';
 import { UndoToast } from './components/UndoToast';
 import { Skeleton } from './components/Skeleton';
+import { Splash } from './components/Splash';
+
+// Long enough for the logo animation to finish; skipped for reduced motion.
+const SPLASH_MS = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 300 : 1700;
 import { EmptyState } from './components/EmptyState';
 
 export default function App() {
@@ -20,9 +24,15 @@ export default function App() {
   const { loading, error, view } = useAppSelector((s) => s.tables);
   const table = useAppSelector(selectActiveTable);
 
+  const [splashDone, setSplashDone] = useState(false);
+
   useEffect(() => {
     dispatch(actions.loadRequested());
+    const t = setTimeout(() => setSplashDone(true), SPLASH_MS);
+    return () => clearTimeout(t);
   }, [dispatch]);
+
+  const showSplash = !splashDone || loading;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -59,6 +69,7 @@ export default function App() {
           )}
         </main>
         <UndoToast />
+        <AnimatePresence>{showSplash && <Splash key="splash" />}</AnimatePresence>
       </div>
     </MotionConfig>
   );

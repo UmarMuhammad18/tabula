@@ -15,8 +15,13 @@ Tables, typed fields and records, with three ways to look at the same data:
 - **Mock backend**: a localStorage API with simulated latency. Pending edits are flushed on `pagehide` so nothing is lost on reload.
 - **Undo**: deleting a record shows a toast with Undo, which puts it back where it was.
 - **Design**: a custom "marked-up ledger" theme on top of Bootstrap's CSS variables. It uses Bricolage Grotesque and Instrument Sans with tabular numbers, a highlighter accent for the active table, sorted columns and search matches, and a full dark mode.
+- **Opening screen**: the logo draws itself, a highlighter swipes across it and the wordmark settles in, then it lifts away to reveal the app.
 - **Motion**: framer-motion for row enter/exit, the board cards, the segmented view switch, dialogs and the toast. It respects `prefers-reduced-motion`.
 - **Accessibility**: labelled controls, keyboard focus states, Escape to close dialogs and menus, and focus returned after a dialog closes.
+
+## Live demo
+
+Deployed to GitHub Pages on every push to `main`: https://umarmuhammad18.github.io/tabula/
 
 ## Run it
 

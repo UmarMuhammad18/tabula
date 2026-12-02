@@ -289,3 +289,31 @@ mark.match { background: var(--highlighter-soft); color: inherit; padding: 0 1px
 [data-bs-theme='dark'] .toast-bar .btn { --bs-btn-color: var(--ledger-ink, #1f6b57); --bs-btn-hover-color: #1f6b57; --bs-btn-hover-bg: rgba(0, 0, 0, 0.06); }
 .lane-empty { border: 1.5px dashed var(--rule); border-radius: 9px; padding: 0.9rem; text-align: center; font-size: 0.8rem; color: var(--graphite-3); }
 .lane.is-over .lane-empty { border-color: var(--ledger); color: var(--ledger); }
+
+/* ---------- Splash ---------- */
+.splash { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; background: var(--porcelain); }
+.splash-inner { display: flex; flex-direction: column; align-items: center; gap: 1.1rem; }
+.splash-logo { overflow: visible; }
+.splash-logo .s-frame { fill: var(--sheet); stroke: var(--graphite); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 102 130; stroke-dashoffset: 102; fill-opacity: 0;
+  animation: s-draw 0.6s cubic-bezier(0.65, 0, 0.35, 1) forwards, s-fill 0.3s 0.45s ease forwards; }
+.splash-logo .s-rule { stroke: var(--graphite); stroke-width: 1.2; opacity: 0.55; stroke-dasharray: 100 130; stroke-dashoffset: 100; animation: s-draw 0.32s ease-out forwards; }
+.splash-logo .s-r1 { animation-delay: 0.45s; }
+.splash-logo .s-r2 { animation-delay: 0.55s; }
+.splash-logo .s-r3 { animation-delay: 0.65s; }
+.splash-logo .s-hl { fill: none; stroke: var(--highlighter); stroke-width: 5; stroke-linecap: round; opacity: 0; stroke-dasharray: 100 130; stroke-dashoffset: 100;
+  mix-blend-mode: multiply; animation: s-draw 0.42s 0.82s cubic-bezier(0.3, 0.7, 0.2, 1) forwards, s-show 0.01s 0.82s forwards; }
+@keyframes s-show { to { opacity: 0.88; } }
+[data-bs-theme='dark'] .splash-logo .s-hl { mix-blend-mode: normal; }
+.splash-word { font: 700 2.1rem/1 var(--font-display); letter-spacing: -0.035em; color: var(--graphite); display: flex; }
+.splash-word span { display: inline-block; opacity: 0; transform: translateY(0.35em); animation: s-rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+.splash-bar { width: 72px; height: 2px; border-radius: 2px; background: var(--rule); overflow: hidden; opacity: 0; animation: s-fade 0.3s 1.25s forwards; }
+.splash-bar span { display: block; height: 100%; width: 40%; background: var(--ledger); border-radius: 2px; animation: s-slide 0.9s 1.25s ease-in-out infinite; }
+@keyframes s-draw { to { stroke-dashoffset: 0; } }
+@keyframes s-fill { to { fill-opacity: 1; } }
+@keyframes s-rise { to { opacity: 1; transform: none; } }
+@keyframes s-fade { to { opacity: 1; } }
+@keyframes s-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo *, .splash-word span, .splash-bar { animation: none !important; stroke-dashoffset: 0 !important; fill-opacity: 1 !important; opacity: 1 !important; transform: none !important; }
+  .splash-logo .s-rule { opacity: 0.55 !important; }
+}
