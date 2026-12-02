@@ -13,6 +13,16 @@ import { RecordForm } from './components/RecordForm';
 import { UndoToast } from './components/UndoToast';
 import { Skeleton } from './components/Skeleton';
 import { Splash } from './components/Splash';
+import { HowTo } from './components/HowTo';
+
+const GUIDE_KEY = 'tabula:guide-seen';
+const guideSeen = () => {
+  try {
+    return localStorage.getItem(GUIDE_KEY) === '1';
+  } catch {
+    return false;
+  }
+};
 
 // Long enough for the logo animation to finish; skipped for reduced motion.
 const SPLASH_MS = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 300 : 1700;
@@ -33,11 +43,28 @@ export default function App() {
   }, [dispatch]);
 
   const showSplash = !splashDone || loading;
+  const [guideOpen, setGuideOpen] = useState(false);
+
+  // Show the guide once, right after the opening animation, on someone's first visit.
+  useEffect(() => {
+    if (showSplash || guideSeen()) return;
+    const t = setTimeout(() => setGuideOpen(true), 450);
+    return () => clearTimeout(t);
+  }, [showSplash]);
+
+  const closeGuide = () => {
+    setGuideOpen(false);
+    try {
+      localStorage.setItem(GUIDE_KEY, '1');
+    } catch {
+      /* storage unavailable: the guide may show again next time */
+    }
+  };
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="app">
-        <Sidebar theme={theme} onToggleTheme={toggle} />
+        <Sidebar theme={theme} onToggleTheme={toggle} onOpenHelp={() => setGuideOpen(true)} />
         <main className="main">
           <AnimatePresence>
             {error && (
@@ -69,6 +96,7 @@ export default function App() {
           )}
         </main>
         <UndoToast />
+        <HowTo open={guideOpen} onClose={closeGuide} />
         <AnimatePresence>{showSplash && <Splash key="splash" />}</AnimatePresence>
       </div>
     </MotionConfig>

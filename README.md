@@ -13,6 +13,7 @@ Tables, typed fields and records, with three ways to look at the same data:
 - **State**: Redux Toolkit slice with typed actions; selectors handle filtering and sorting.
 - **Side effects**: redux-saga loads data, debounces autosave (600 ms, `debounce`) and resets data with `takeLatest`. The API is injected into the root saga so it's easy to test.
 - **Mock backend**: a localStorage API with simulated latency. Pending edits are flushed on `pagehide` so nothing is lost on reload.
+- **How-to guide**: shown once after the opening animation on a first visit, and reopened from the ? button in the sidebar.
 - **Undo**: deleting a record shows a toast with Undo, which puts it back where it was.
 - **Design**: a custom "marked-up ledger" theme on top of Bootstrap's CSS variables. It uses Bricolage Grotesque and Instrument Sans with tabular numbers, a highlighter accent for the active table, sorted columns and search matches, and a full dark mode.
 - **Opening screen**: the logo draws itself, a highlighter swipes across it and the wordmark settles in, then it lifts away to reveal the app.

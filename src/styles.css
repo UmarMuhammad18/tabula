@@ -317,3 +317,13 @@ mark.match { background: var(--highlighter-soft); color: inherit; padding: 0 1px
   .splash-logo *, .splash-word span, .splash-bar { animation: none !important; stroke-dashoffset: 0 !important; fill-opacity: 1 !important; opacity: 1 !important; transform: none !important; }
   .splash-logo .s-rule { opacity: 0.55 !important; }
 }
+
+/* ---------- How-to guide ---------- */
+.dialog:has(.howto) { width: min(500px, 100%); }
+.howto { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.85rem; }
+.howto li { display: flex; gap: 0.8rem; align-items: flex-start; }
+.howto-icon { flex-shrink: 0; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: var(--ledger-tint); color: var(--ledger); font-size: 1rem; }
+.howto strong { display: block; font-size: 0.9rem; font-weight: 650; color: var(--graphite); margin-bottom: 0.1rem; }
+.howto p { margin: 0; font-size: 0.85rem; line-height: 1.45; color: var(--graphite-2); }
+.howto .kbd { font-size: 0.68rem; }
+.dialog { max-height: calc(100dvh - 2rem); overflow-y: auto; }

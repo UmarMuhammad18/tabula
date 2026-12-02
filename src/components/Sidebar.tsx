@@ -6,7 +6,7 @@ import { Logo } from './Logo';
 import { ConfirmDialog } from './ConfirmDialog';
 import type { Theme } from '../theme';
 
-export function Sidebar({ theme, onToggleTheme }: { theme: Theme; onToggleTheme: () => void }) {
+export function Sidebar({ theme, onToggleTheme, onOpenHelp }: { theme: Theme; onToggleTheme: () => void; onOpenHelp: () => void }) {
   const dispatch = useAppDispatch();
   const { tables, activeTableId } = useAppSelector((s) => s.tables);
   const [name, setName] = useState('');
@@ -56,9 +56,14 @@ export function Sidebar({ theme, onToggleTheme }: { theme: Theme; onToggleTheme:
           <i className="bi bi-arrow-counterclockwise me-1" />
           Reset sample data
         </button>
+        <div className="d-flex gap-1">
+        <button type="button" className="btn btn-ghost btn-icon" onClick={onOpenHelp} aria-label="How to use Tabula" title="How to use Tabula">
+          <i className="bi bi-question-circle" />
+        </button>
         <button type="button" className="btn btn-ghost btn-icon" onClick={onToggleTheme} aria-label={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}>
           <motion.i key={theme} className={`bi ${theme === 'light' ? 'bi-moon-stars' : 'bi-sun'}`} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} transition={{ duration: 0.3 }} />
         </button>
+        </div>
       </div>
 
       <ConfirmDialog
